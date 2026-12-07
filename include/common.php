@@ -24,7 +24,7 @@ use XoopsModules\Mtools\Module\ModuleContext;
 /** @var Admin $adminObject */
 /** @var Utility $utility */
 /** @var Helper $helper */
-require \dirname(__DIR__) . '/bootstrap.php';
+require __DIR__ . '/../bootstrap.php';
 
 $moduleDirName = \basename(\dirname(__DIR__));
 $moduleDirNameUpper = \mb_strtoupper($moduleDirName);

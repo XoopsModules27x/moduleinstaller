@@ -16,7 +16,7 @@
 use Xmf\Module\Admin;
 use XoopsModules\Moduleinstaller\Helper;
 
-require \dirname(__DIR__) . '/bootstrap.php';
+require __DIR__ . '/../bootstrap.php';
 
 $moduleDirName = \basename(\dirname(__DIR__));
 $moduleDirNameUpper = \mb_strtoupper($moduleDirName);

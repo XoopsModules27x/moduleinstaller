@@ -31,9 +31,7 @@ class ModuleCatalog
      */
     private function getModuleHandler()
     {
-        if (null === $this->moduleHandler) {
-            $this->moduleHandler = xoops_getHandler('module');
-        }
+        $this->moduleHandler ??= xoops_getHandler('module');
 
         return $this->moduleHandler;
     }
