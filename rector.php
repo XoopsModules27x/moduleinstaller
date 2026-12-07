@@ -15,6 +15,7 @@ declare(strict_types=1);
  * @license   GNU GPL 2.0 or later (https://www.gnu.org/licenses/gpl-2.0.html)
  */
 
+use Rector\CodeQuality\Rector\Expression\InlineIfToExplicitIfRector;
 use Rector\Config\RectorConfig;
 use Rector\ValueObject\PhpVersion;
 use Xoops\Rector\Set\XoopsSetList;
@@ -44,7 +45,6 @@ return RectorConfig::configure()
         codeQuality: true,
         typeDeclarations: true,
         privatization: true,
-        earlyReturn: true,
     )
     // XOOPS-specific modernisation (DB query/exec split, removed PHP funcs, MyTextSanitizer +
     // Smarty PHP-API renames, …) from xoops/rector-xoops. Behaviour-preserving; also add
@@ -55,6 +55,8 @@ return RectorConfig::configure()
         __DIR__ . '/vendor',
         __DIR__ . '/language',
         __DIR__ . '/templates',
+        // XOOPS standard one-line file guard: defined('XOOPS_ROOT_PATH') || exit(...);
+        InlineIfToExplicitIfRector::class,
         // Smarty-compiled or generated files, if any.
         '*/templates_c/*',
     ]);

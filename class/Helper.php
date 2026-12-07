@@ -34,9 +34,7 @@ class Helper extends \Xmf\Module\Helper
     public static function getInstance(bool $debug = false): self
     {
         static $instance;
-        if (null === $instance) {
-            $instance = new self($debug);
-        }
+        $instance ??= new self($debug);
 
         return $instance;
     }

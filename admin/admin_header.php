@@ -26,7 +26,7 @@ use XoopsModules\Moduleinstaller\{
 require \dirname(__DIR__, 3) . '/include/cp_header.php';
 require_once \XOOPS_ROOT_PATH . '/class/xoopsformloader.php';
 
-require \dirname(__DIR__) . '/bootstrap.php';
+require __DIR__ . '/../bootstrap.php';
 
 $mtoolsDependencyError = moduleinstaller_mtools_dependency_error();
 if ('' !== $mtoolsDependencyError) {
@@ -34,7 +34,7 @@ if ('' !== $mtoolsDependencyError) {
     exit;
 }
 
-require \dirname(__DIR__) . '/include/common.php';
+require __DIR__ . '/../include/common.php';
 
 $helper = Helper::getInstance();
 $moduleDirName = \basename(\dirname(__DIR__));

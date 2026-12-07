@@ -26,7 +26,7 @@ if ((! defined('XOOPS_ROOT_PATH')) || ! ($GLOBALS['xoopsUser'] instanceof \Xoops
     exit('Restricted access' . PHP_EOL);
 }
 
-require \dirname(__DIR__) . '/bootstrap.php';
+require __DIR__ . '/../bootstrap.php';
 
 /**
  * Prepares system prior to attempting to install module.
